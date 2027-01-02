@@ -3428,7 +3428,7 @@ void module_destructor(zend_module_entry *module) /* {{{ */
 void module_registry_unload(const zend_module_entry *module)
 {
 #ifdef HAVE_LIBDL
-	if (!getenv("ZEND_DONT_UNLOAD_MODULES")) {
+	if (module->handle && !getenv("ZEND_DONT_UNLOAD_MODULES")) {
 		DL_UNLOAD(module->handle);
 	}
 #else

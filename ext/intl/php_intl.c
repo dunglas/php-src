@@ -258,6 +258,9 @@ PHP_MSHUTDOWN_FUNCTION( intl )
 		u_cleanup();
 	}
 
+	/* Stay loaded: libicuuc can outlive this module and keeps pointers into libicui18n. */
+	intl_module_entry.handle = NULL;
+
 	return SUCCESS;
 }
 /* }}} */
